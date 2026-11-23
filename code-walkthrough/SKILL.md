@@ -34,13 +34,43 @@ Run a focused existing test only when useful and safe under repository instructi
 Use the format below consistently, scaling detail to the change:
 
 1. Open with the selected scope and commit(s), if applicable, and the chosen request/event and test.
-2. Include a compact ASCII diagram in a plain-text code block before the numbered walkthrough. Show the entry point, major functions, decisions, persistence, asynchronous handoffs, and observable outcome. Mark the new connection and the chosen failure branch. Distinguish the API response from later worker completion. Use actual function names and keep it readable without horizontal scrolling; omit incidental calls.
+2. Include a CLI-readable ASCII arrow diagram in a fenced `text` block before the numbered walkthrough. Use actual function names, short lines, and arrows such as `-->` and `+-->`. Show key decisions, persistence, and outcomes. For asynchronous flows, branch at dispatch so the synchronous response and queued work are visually distinct. Label changed behavior and the chosen failure branch. Use plain text unless the user requests another format.
 3. Give a numbered success walkthrough. Each step starts with **a concrete role and function name**, then a file/line link. Explain execution, decisions, state changes, and the next handoff in connected prose. Call out the new connection to existing code. End at the observable outcome.
 4. Trace the failure in a few paragraphs, including visible response/status/logging and where to start debugging. Include a small exact payload only when source supports it.
 5. List exactly what the relevant tests assert. Follow with what was verified only by reading code, whether tests ran, and material harness limitations.
-6. Finish with the two or three functions the user should read themselves, linked, with a brief reason for each.
+6. Include a **Files changed** list from the selected diff. Use one bullet per file. Name the added, changed, or removed functions, classes, methods, tests, or fixtures, with line references where available. For docs and configuration, name the affected sections or settings. Link unchanged files used for context in the walkthrough itself.
+7. Finish with the two or three functions the user should read themselves, linked, with a brief reason for each.
 
 Use exact function names, outcome values, and important configuration names. Prefer absolute clickable local file links with line numbers matching the inspected revision. Do not add a repetitive concluding summary.
+
+## Example diagram
+
+```text
+HTTP REQUEST: POST /config/backup
+  |
+  v
+SaveBackup.post --> save backup in MongoDB
+  |
+  v
+Publish hostname
+  |
+  +--> HTTP handler returns 200 true without waiting for drift
+  |
+  +--> Celery low_priority queue
+         |
+         v
+       check_drift --> evaluate(force=True) --> read latest backup
+         |
+         v
+       _select_registrations [changed]
+         |
+         +--> Eligible rule --> _evaluate_check --> match or drift
+         |
+         +--> Missing model and model-specific rules --> error
+         |
+         v
+       DriftRun.record --> save and return result to Celery
+```
 
 ## Invocation examples
 
