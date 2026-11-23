@@ -33,7 +33,7 @@ Run a focused existing test only when useful and safe under repository instructi
 
 Use the format below consistently, scaling detail to the change:
 
-1. Open with the selected scope and commit(s), if applicable, and the chosen request/event and test.
+1. Open with an **Overview** of one or two plain-English sentences. Explain the problem or need that prompted the change and what the change makes possible. Base the purpose on the PR, issue, or code evidence. If the motivation is unclear, describe the observable change. Then name the selected scope or commits and the request or event being traced.
 2. Include a CLI-readable ASCII arrow diagram in a fenced `text` block before the numbered walkthrough. Use actual function names, short lines, and arrows such as `-->` and `+-->`. Show key decisions, persistence, and outcomes. For asynchronous flows, branch at dispatch so the synchronous response and queued work are visually distinct. Label changed behavior and the chosen failure branch. Use plain text unless the user requests another format.
 3. Give a numbered success walkthrough. Each step starts with **a concrete role and function name**, then a file/line link. Explain execution, decisions, state changes, and the next handoff in connected prose. Call out the new connection to existing code. End at the observable outcome.
 4. Trace the failure in a few paragraphs, including visible response/status/logging and where to start debugging. Include a small exact payload only when source supports it.
