@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{LABEL}} {{SCOPE}} Cheat Sheet</title>
+<style>
+  /* A4 print-ready study sheet. Opens in any browser; File > Print > Save as PDF. */
+  @page { size: A4; margin: 14mm 13mm 16mm; }
+  :root {
+    --ink: #1b1f24; --muted: #5b6470; --rule: #d5dae0; --accent: #1f4e79;
+    --head-bg: #1f4e79; --head-ink: #fff; --zebra: #f4f6f9;
+    --code-bg: #f3f4f6; --callout-bg: #fff6e5; --callout-rule: #e0a030;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 190mm; padding: 16px; background: #fff; color: var(--ink);
+         font: 9.5pt/1.38 "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }
+  header.sheet { border-bottom: 2.5px solid var(--accent); padding-bottom: 6px; margin-bottom: 8px; }
+  header.sheet h1 { margin: 0; font-size: 17pt; letter-spacing: .02em; color: var(--accent); }
+  header.sheet .sub { color: var(--muted); font-size: 9pt; margin-top: 2px; }
+  .purpose { background: var(--zebra); border-left: 3px solid var(--accent); padding: 5px 8px; margin: 8px 0 10px; }
+  h2 { font-size: 12pt; color: var(--accent); margin: 14px 0 5px; padding-bottom: 2px;
+       border-bottom: 1px solid var(--rule); break-after: avoid; }
+  h3 { font-size: 10pt; margin: 10px 0 4px; break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 5px 0 7px; font-size: 9pt; }
+  th { background: var(--head-bg); color: var(--head-ink); text-align: left; padding: 3px 6px; font-weight: 600; }
+  td { border-bottom: 1px solid var(--rule); padding: 3px 6px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--zebra); }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  table.compare td:first-child { font-weight: normal; white-space: normal; }
+  tr, pre, .callout, .example { break-inside: avoid; }
+  thead { display: table-header-group; }
+  ul { margin: 4px 0 7px; padding-left: 16px; } li { margin: 2px 0; }
+  pre { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 3px; padding: 5px 7px;
+        margin: 5px 0 8px; font: 8.3pt/1.35 Menlo, Consolas, monospace; white-space: pre-wrap; }
+  code { font: 8.6pt Menlo, Consolas, monospace; background: var(--code-bg); padding: 0 2px; border-radius: 2px; }
+  pre code { background: none; padding: 0; }
+  .callout { background: var(--callout-bg); border-left: 3px solid var(--callout-rule); padding: 5px 8px; margin: 6px 0 8px; }
+  .example { border: 1px dashed var(--accent); padding: 5px 8px; margin: 6px 0 8px; }
+  .memory { margin-top: 12px; padding: 6px 8px; background: var(--accent); color: #fff; font-weight: 600; }
+  footer.sheet { margin-top: 14px; color: var(--muted); font-size: 8pt; border-top: 1px solid var(--rule); padding-top: 3px; }
+  @media print { body { padding: 0; max-width: none; } footer.sheet { position: fixed; bottom: -10mm; left: 0; right: 0; } }
+  @media (max-width: 600px) { td:first-child { white-space: normal; } table { font-size: 8.5pt; } }
+</style>
+</head>
+<body>
+
+<header class="sheet">
+  <h1>{{LABEL}} | {{SCOPE}} CHEAT SHEET</h1>
+  <div class="sub">{{TOPIC}} • {{SECTION RANGE}} • {{STACK / KEY TOOLS, slash-separated}}</div>
+</header>
+
+<p class="purpose"><strong>Purpose:</strong> {{One or two sentences: what this covers and that it is a learning and revision reference.}}</p>
+
+<!-- ===== Section pattern (repeat per section; mix block types, don't use them all every time) ===== -->
+<h2>{{N.1}} {{Section title}} - {{short subtitle}}</h2>
+
+<!-- Concept table: 3 columns. Headers adapt to the topic (Concept|Meaning|When it helps, Part|Responsibility, Term|Operational meaning, Mechanism|What it protects). -->
+<table>
+  <thead><tr><th>Concept</th><th>Meaning</th><th>When it helps</th></tr></thead>
+  <tbody>
+    <tr><td>{{term}}</td><td>{{precise one-to-two-line definition}}</td><td>{{when to reach for it}}</td></tr>
+  </tbody>
+</table>
+
+<!-- Bullets: bold lead-in, then the distinction or rule. -->
+<ul>
+  <li><strong>{{Key point}}:</strong> {{the non-obvious rule, caveat or distinction}}.</li>
+</ul>
+
+<!-- Code: short, real syntax, comments explain intent. -->
+<pre><code>{{snippet}}  # {{why}}</code></pre>
+
+<h3>{{Subsection title}}</h3>
+
+<!-- Side-by-side comparison: header row names the two options, rows are parallel facts. -->
+<table class="compare">
+  <thead><tr><th>{{Option A}}</th><th>{{Option B}}</th></tr></thead>
+  <tbody><tr><td>{{fact about A}}</td><td>{{parallel fact about B}}</td></tr></tbody>
+</table>
+
+<!-- Worked numeric example -->
+<div class="example"><strong>{{Example}}:</strong> {{inputs → calculation → result, plus what it ignores}}.</div>
+
+<!-- Caveat / gotcha -->
+<div class="callout"><strong>{{Caveat}}:</strong> {{the trap and what to do instead}}.</div>
+
+<!-- ===== Closing ===== -->
+<h2>Quick reference - {{choose the right X}}</h2>
+<table>
+  <thead><tr><th>{{Problem / Situation}}</th><th>{{Useful response}}</th></tr></thead>
+  <tbody><tr><td>{{situation}}</td><td>{{response}}</td></tr></tbody>
+</table>
+
+<div class="memory">{{SCOPE}} memory aid: {{Step → Step → Step → …}}</div>
+
+<footer class="sheet">{{LABEL}} | {{SCOPE}} • {{TOPIC}}</footer>
+</body>
+</html>
