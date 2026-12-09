@@ -2,7 +2,7 @@
 
 Each lens below has an `id` (use it in the findings JSON), what the principle means for architecture, signals to look for, and how to judge severity. Scanner fields that help are noted in brackets.
 
-Contents: etc, dry, orthogonality, reversibility, broken_windows, tracer_bullets, contracts, crash_early, testability, automation, coincidence, plain_text
+Contents: etc, dry, orthogonality, module_depth, reversibility, broken_windows, tracer_bullets, contracts, crash_early, testability, automation, coincidence, plain_text
 
 ## Severity scale
 
@@ -36,6 +36,19 @@ Independent components: changing one shouldn't ripple into others. Each module s
 Signals: modules imported by a large fraction of the codebase [import_fan_in]; god files or classes [largest_files]; circular imports; UI code reaching into the database; business logic mixed with I/O, HTTP or framework code; global mutable state and singletons; "utils" or "helpers" dumping grounds; long parameter lists or train-wreck call chains (`a.b().c().d()`, violating the Law of Demeter).
 
 Severity: high when coupling crosses architectural layers or causes cycles; medium for god modules; low for a messy utils file.
+
+## module_depth — Useful behavior behind a simple interface
+
+A deep module provides substantial behavior through a contract that callers can understand and use correctly. Assess depth relative to the responsibility of the module. A focused adapter may have a small implementation and still earn its place by isolating a dependency.
+
+- **Interface cost.** Inspect arguments, return values, call order, side effects, and failure handling. Include documented guarantees and assumptions that actual callers rely on.
+- **Complexity hidden.** Identify the decisions, invariants, and coordination the module handles for its callers.
+- **Information leakage.** Look for caller knowledge of storage schemas, cache metadata, framework calls, or rules repeated across consumers. Check whether a pass-through layer gives callers a simpler abstraction.
+- **Change test.** Pick an internal decision likely to change and trace the effect through actual callers. Use counts of public symbols as leads and ground the judgment in caller behavior.
+
+Rate **good** when a straightforward contract hides substantial work, **mixed** when the boundary hides useful work but leaks some implementation knowledge, and **concern** when callers still coordinate core behavior or reproduce policy. Tie severity to the impact of a plausible change.
+
+For example, a hostname-only evaluation operation can hide template selection and freshness checks. A result endpoint that publishes the evaluator’s freshness data couples HTTP consumers to the cache representation even if it exposes just one operation.
 
 ## reversibility — No final decisions
 
