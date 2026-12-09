@@ -32,6 +32,22 @@ Use stable draft story references such as S1, or real Azure IDs/URLs when suppli
 
 If you have not already explored the codebase, do so to understand the current state of the code. Issue titles and descriptions should use the project's domain glossary vocabulary, and respect ADRs in the area you're touching.
 
+### 2a. Architecture review of the planned files (required)
+
+Before drafting slices, review the architecture of the area the plan will touch, so tasks are designed with best practice built in rather than needing a refactor pass afterwards.
+
+1. List the candidate files: every existing file the plan is likely to modify, plus the modules/packages that new files will live in or be called from.
+2. Use the `check-code-architecture-standards` skill in planning mode, scoped to those files and their immediate collaborators (callers and callees). Do not review the whole repo. Read its `references/principles.md` and apply every lens (DRY, orthogonality, module depth, and the rest) to the scoped files and to the planned design. Skip its scanner and do not render the HTML report or write any file into the repo unless the user asks; the findings feed the proposal instead.
+3. Also check the planned design against the rules in the project's agent instructions file (module boundaries, shallow modules, small files, type hints, testing behaviour through public APIs, or whatever that file sets).
+4. Turn findings into design decisions for the slices:
+   - Where new code should live, and which public API other modules must use to reach it.
+   - Boundaries, dependency direction, and coupling constraints each task must respect.
+   - Files that are already too large or mixed-concern, so new behaviour goes into a new focused module instead of growing them.
+5. Fold these decisions directly into the affected task steps and acceptance criteria. Do not plan a "build it, then refactor it" sequence.
+6. If an existing problem in a touched file would block a clean implementation, propose a small preparatory task that fixes only that problem, ordered before the tasks that depend on it. Leave unrelated pre-existing issues out of the board; list them under "Not addressed" in the proposal instead.
+
+Present the review as a short **Architecture review** section at the top of the step 3 proposal: files reviewed, findings (each with the principle, a severity, and a file reference), the design decision each finding drives, and any preparatory tasks. Keep it brief; the full HTML report is not needed unless the user asks.
+
 ### 3. Draft vertical slices and map spec coverage
 
 #### Rules
@@ -41,6 +57,7 @@ If you have not already explored the codebase, do so to understand the current s
 - In selected-story mode, give every task one primary owning story and identify the acceptance criteria it contributes to. Preserve any existing criterion labels; otherwise use descriptive references without altering the source.
 - Assign shared implementation once, with other tasks depending on it. Keep security and correctness constraints in every affected slice from the first usable increment.
 - State dependencies and delivery order. Task size limits govern implementation tasks, not the size of the parent User Stories.
+- Each task must follow the design decisions from step 2a. Name the relevant constraint in the task paragraph (for example, "adds a new `foo/parser.py` instead of extending `foo/service.py`; callers use `foo.parse()` only").
 
 #### What to build
 
@@ -88,7 +105,7 @@ After the table, explicitly call out:
 - Spec requirements with no matching test (a coverage gap).
 - Any test marked `Yes ⚠️`, since it tests implementation rather than behaviour and should be rewritten to assert on observable behavior instead.
 
-Then ask one combined question covering both the slices and the coverage table: "Are you happy with this split and test coverage, or would you like to adjust anything?"
+Then ask one combined question covering the architecture review, the slices, and the coverage table: "Are you happy with the design decisions, this split and test coverage, or would you like to adjust anything?"
 
 Include the selected stories, excluded prerequisites, target board path, and planned completed-task/progress cleanup in the proposal so approval covers the actual board update.
 
@@ -105,12 +122,13 @@ Before adding the newly approved slices, clear out finished work so the board on
 
 For each approved slice, publish a new tasks using the /add-task skill format create the tasks in kanban.json file
 
-Read and follow the available `add-task` skill and existing board schema. In selected-story mode, preserve the owning story reference/title, source story pack/spec, criterion references, and dependencies inside the task's existing description/steps fields. Do not add unsupported JSON fields or change the board schema just to store story metadata.
+Read and follow the available `add-task` skill and existing board schema. The architecture review from step 2a already covers these tasks, so tell `add-task` to skip its own review step and carry the approved design decisions into each task's `steps` and `acceptance_criteria`. In selected-story mode, preserve the owning story reference/title, source story pack/spec, criterion references, and dependencies inside the task's existing description/steps fields. Do not add unsupported JSON fields or change the board schema just to store story metadata.
 
 Keep unfinished existing tasks and unrelated board metadata intact. Avoid reusing IDs removed during cleanup by recording the highest existing task number before filtering. Verify valid JSON, unique IDs, the four-file limit, and story traceability after publishing. Report the added task IDs grouped by owning story, along with unresolved blockers. Approval to publish local tasks does not authorize Azure writes.
 
 ## Acceptance criteria
 
+- [ ] An architecture review of the planned files ran before slicing, and its design decisions appear in the affected tasks.
 - [ ] Tasks cover the requested plan or selected stories without silently expanding scope.
 - [ ] Each selected-story task preserves its owner, source, acceptance references, and dependencies.
 - [ ] Coverage distinguishes proposed tests, genuine gaps, and excluded work.
