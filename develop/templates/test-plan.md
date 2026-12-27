@@ -1,0 +1,16 @@
+# AB#… · Test plan v…
+
+**Objective** …
+**Task criteria and parent ACs** …
+**Strategy and rationale** …
+
+| ID | Given | When | Then (expected) | Type | AC |
+|---|---|---|---|---|---|
+| T01 | … | … | … | … | … |
+
+| IDs | Real dependencies | Mocks and rationale | Defects caught | What could still pass |
+|---|---|---|---|---|
+| T01 | … | … | … | … |
+
+**Limits and environmental checks** …
+**Approval reference for this version** Pending
