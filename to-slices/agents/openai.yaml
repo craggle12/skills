@@ -1,0 +1,4 @@
+interface:
+  display_name: "To Slices"
+  short_description: "Plan working vertical slices by behaviour"
+  default_prompt: "Use $to-slices to turn this spec into independently verifiable vertical slices for the local Kanban board."

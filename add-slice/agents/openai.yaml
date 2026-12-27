@@ -1,0 +1,4 @@
+interface:
+  display_name: "Add Slice"
+  short_description: "Append one working slice to the local Kanban board"
+  default_prompt: "Use $add-slice to add one independently testable behaviour to kanban.json."

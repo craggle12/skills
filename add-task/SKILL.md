@@ -13,9 +13,24 @@ Use this skill to append a well-formed task to the `kanban.json` file in the cur
 2. Read the file and parse the `tasks` array.
 3. Determine the next task ID by finding the highest existing `TASK-XX` number and incrementing by 1. Start at `TASK-01` if the array is empty.
 4. Use the context the user has provided. If any required field is missing or ambiguous, ask one concise clarifying question before proceeding — do not guess.
-5. Construct the task object (see schema below).
-6. Append the task to the end of `tasks` array and write the updated JSON back to `kanban.json`.
-7. Report the new task ID and a one-line summary of what was added.
+5. Run an architecture review on the task's files (see "Architecture review" below), unless the caller says one already covers this task (for example, `to-tasks` runs its own review before calling this skill).
+6. Construct the task object (see schema below), with the review's design decisions written into `steps` and `acceptance_criteria`.
+7. Append the task to the end of `tasks` array and write the updated JSON back to `kanban.json`.
+8. Report the new task ID, a one-line summary of what was added, and any design decisions the review added.
+
+## Architecture review
+
+Review the design before the task is written, so the implementing agent builds it correctly the first time and no refactor task is needed afterwards.
+
+1. Identify the files the task will touch, plus their immediate callers and callees.
+2. Use the `check-code-architecture-standards` skill in planning mode, scoped to only those files. Read its `references/principles.md` and apply every lens (DRY, orthogonality, module depth, and the rest) to those files and the planned change. Skip its scanner and do not render the HTML report or write any file into the repo unless the user asks.
+3. Check the planned change against the rules in the project's agent instructions file (module boundaries, small files, type hints, behaviour-focused tests, or whatever that file sets).
+4. Apply the findings to the task:
+   - Put new behaviour where it belongs. If a target file is already large or mixed-concern, plan a new focused module and update `files` to match.
+   - Add steps that name the public API to use and the boundaries not to cross.
+   - Add acceptance criteria for any design constraint that a reviewer should check.
+5. If an existing problem in a touched file would block a clean implementation, tell the user and offer a separate preparatory task ordered first. Do not silently widen this task's scope.
+6. Keep the review short. Show the user the findings and the design decisions they drove before writing the task. If any decision changes what the user asked for, ask before proceeding.
 
 ## Task Schema
 
@@ -83,7 +98,8 @@ Field rules:
 ## Writing Quality Rules
 
 - The task must be independent: a subagent with no conversation history must be able to pick it up and implement it.
-- Do not duplicate context that is already in `CLAUDE.md` — reference it by name if needed.
+- Do not duplicate context that is already in the project's agent instructions file — reference it by name if needed.
+- Steps must already follow the architecture review's design decisions. Do not write steps that knowingly add code that a later task would need to refactor.
 - Keep `steps` ordered and atomic. Each step should be doable and verifiable on its own.
 - Do not invent file paths — only list files the user has identified or that clearly exist in the repo.
 - Keep the JSON valid: no comments, no trailing commas, double-quoted strings only.
