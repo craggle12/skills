@@ -22,19 +22,38 @@ For a description draft a short Story or Bug with problem, outcome and scope.
 Search Azure for related work and reuse a match. If new, create the draft when authorised, otherwise retain a temporary identity for local discovery.
 Refine the Azure item as evidence arrives within write permissions.
 
-## Refine
+## Choose how to refine the requirement
 
-Investigate code before asking focused questions. Recommend an option and
+Inspect the code and use the [workflow](workflow.md) sizing guidance to assess the
+whole Story or Bug, including when starting from a child Task. Reuse an agreed
+specification on resume or Task changes. Reassess if the scope changes materially.
+
+- **Small** — For a localised, cohesive change with straightforward acceptance
+  criteria, refine Azure directly. Skip both skills and do not create a spec file.
+- **Larger** — For substantial changes, multiple responsibilities or interacting
+  behaviours that need agreement, invoke `$grill-me`. Resolve material questions
+  in small batches, summarise the decisions and confirm agreement before saving.
+  Then invoke `$to-spec-simple` to write one short spec for the Story or Bug.
+  Use `specs/AB-12345/spec.md` with the actual Story or Bug ID,
+  following repository conventions. Keep criteria IDs aligned with Azure.
+- **Unclear** — Briefly explain the uncertainty, recommend a route and ask the
+  user which to take. Wait for their answer before invoking either skill or
+  skipping the spec.
+
+## Refine on either route
+
+Ask the user about any remaining material ambiguity, even for small changes.
+Reuse answers already given. Recommend an option and
 explain consequential trade-offs. Cover relevant edge cases, failure handling,
 security, performance, compatibility, operations and explicit exclusions.
 Keep the refined Azure Story or Bug as the primary functional specification.
 Give measurable criteria stable IDs such as `AC-001`. Identify high-level proof required for each, including any live or environmental checks.
-For complex work add only justified detail under `specs/AB-12345/` in
-`spec.md`, `design.md` or `decisions.md` following repository conventions.
+Reconcile any short spec with Azure before approval. Add `design.md` or
+`decisions.md` alongside it only when extra detail is justified.
 
 ## Architecture and checkpoint 1
 
-Use workflow to estimate size and propose a route. Invoke the architecture skill on the relevant existing code with the proposed approach in context.
+Confirm the proposed delivery route using workflow. Invoke the architecture skill on the relevant existing code with the proposed approach in context.
 Distinguish observed evidence from proposed changes. Evaluate reuse, ownership,
 boundaries, abstractions and dependencies. Resolve duplication and other relevant findings, explaining significant exceptions before finalising.
 

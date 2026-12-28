@@ -25,6 +25,12 @@ Review assesses the current implementation. Integrate checks readiness for the f
 
 ## Workflow
 
+The agent estimates scope from the Story or Bug and the code. Small changes use
+Azure alone. For larger changes, the agent runs `$grill-me` to agree requirements
+and `$to-spec-simple` to capture them in `specs/AB-12345/spec.md`. Child Tasks
+share that spec. If the choice is unclear, the agent asks you first.
+Both routes require your approval at checkpoint 1.
+
 ```mermaid
 flowchart LR
   A[Azure specification and architecture] --> B{1. Approved?}
