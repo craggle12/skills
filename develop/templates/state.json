@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "story_id": null,
+  "task_id": null,
+  "workflow": null,
+  "mode": "standard",
+  "stage": "discovery",
+  "previous_stage": null,
+  "resume_stack": [],
+  "branch": null,
+  "target": null,
+  "tdd": {
+    "behaviour": null,
+    "completed": [],
+    "red_commit": null,
+    "green_commit": null,
+    "refactor_commit": null,
+    "red_evidence": null
+  },
+  "approvals": {
+    "specification": {
+      "status": "pending",
+      "reference": null,
+      "version": null,
+      "digest": null
+    },
+    "test_plan": {
+      "status": "pending",
+      "work_item": null,
+      "reference": null,
+      "version": null,
+      "path": null,
+      "digest": null
+    }
+  },
+  "pull_request_id": null,
+  "pending": [],
+  "last_commit": null,
+  "updated_at": null
+}

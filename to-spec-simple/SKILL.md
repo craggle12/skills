@@ -1,7 +1,6 @@
 ---
 name: to-spec-simple
-description: Turn the current conversation into a short, scannable spec and publish it to a file — no interview, just synthesis of what you've already discussed. Leaner variant of to-spec. Run after grill-me.
-disable-model-invocation: true
+description: Write a short Markdown spec from agreed requirements without an interview. Use when explicitly requested or when $develop selects the larger-work route after $grill-me.
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a short spec (you may know this document as a PRD).
@@ -46,7 +45,7 @@ conversation has no such discussion, stop: write nothing and tell the user to ru
    - Delete generic advice (e.g. what makes a good test — the `tdd` skill covers that).
    - Check every section is within its length budget.
 
-5. Publish to `.specs/` in the current repo.
+5. When called by `$develop`, use its specified file path. Otherwise publish to `.specs/` in the current repo.
 
 ## Formatting
 
